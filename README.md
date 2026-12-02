@@ -1,37 +1,34 @@
-# 🚀 Portfolio Esteban Alayón - Fullstack Developer
+# Esteban Alayón · Portfolio
 
-[![HTML](https://img.shields.io/badge/HTML-Expert-orange)]()
-[![CSS](https://img.shields.io/badge/CSS-Expert-blue)]()
-[![JavaScript](https://img.shields.io/badge/JavaScript-Expert-yellow)]()
-[![Vue.js](https://img.shields.io/badge/Vue.js-Expert-green)]()
-[![Django](https://img.shields.io/badge/Django-Expert-darkgreen)]()
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Expert-blue)]()
+Personal portfolio of Esteban Alayón, backend and full-stack developer.
 
-Professional portfolio showcasing my skills as a Fullstack developer specializing in the creation of REST APIs, static and dynamic websites. Includes information about my experience, featured projects, and contact details.
+**Live site:** https://gitestebanalayon.github.io/portfolio
 
-## ✨ Features
+## What's inside
 
-- **Responsive Design**: Optimized for all devices
-- **Dark/Light Mode**: Switch between themes
-- **Smooth Navigation**: Smooth scrolling between sections
-- **Contact Form**: Functionality for sending messages
-- **Lucide Icons**: Modern and elegant interface
+- Two featured case studies: a ready-mix concrete ordering platform built for a client in Virginia (USA), and NegoActivo, a cloud point of sale for small stores.
+- Earlier projects, skills grouped by area, and direct contact links.
+- English and Spanish, light and dark theme, responsive from phone to desktop.
 
-## 🛠️ Technologies Used
+## How it's built
 
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Icons**: Lucide
-- **Fonts**: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif
+Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 
+```
+index.html            The page (English text lives here)
+assets/css/styles.css Styles and both themes
+assets/js/script.js   Spanish translation, theme, menu and screenshot gallery
+assets/img/           Compressed WebP images
+```
 
-## 🌐 Live Demo
+To run it locally, serve the folder with any static server, for example:
 
-You can see the portfolio in action at: [Portfolio](https://gitestebanalayon.github.io/portfolio)
+```bash
+python -m http.server 8000
+```
 
-## 📞 Contact
+## Contact
 
-- **Email**: estebanalayon7@gmail.com
-- **Phone**: +58 412 711 6352
-- **LinkedIn**: [Esteban Alayón](https://www.linkedin.com/in/esteban-alayon-318a1424a/)
-- **GitHub**: [gitestebanalayon](https://github.com/gitestebanalayon)
-- **TikTok**: [@estebanalayon7](https://www.tiktok.com/@estebanalayon7)
+- Email: estebanalayon7@gmail.com
+- LinkedIn: [Esteban Alayón](https://www.linkedin.com/in/esteban-alayon-318a1424a/)
+- GitHub: [gitestebanalayon](https://github.com/gitestebanalayon)

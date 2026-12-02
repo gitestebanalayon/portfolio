@@ -1,562 +1,304 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="language" content="Spanish">
-    <title>Esteban Alayón - Fullstack Developer</title>
+    <title>Esteban Alayón · Backend &amp; Full-stack Developer</title>
     <meta name="description"
-        content="Professional portfolio of Esteban Alayón, Fullstack Developer specializing in REST APIs, static and dynamic websites.">
-    <meta name="keywords" content="developer, fullstack, API REST, Vue.js, Django, Nest.js, PostgreSQL">
+        content="Esteban Alayón, backend and full-stack developer. I build complete business systems with Django and PostgreSQL: APIs, admin panels, payments and real-time features.">
     <meta name="author" content="Esteban Alayón">
+    <meta name="theme-color" content="#0b1220">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Esteban Alayón - Fullstack Developer">
+    <meta property="og:title" content="Esteban Alayón · Backend &amp; Full-stack Developer">
     <meta property="og:description"
-        content="Professional portfolio of Esteban Alayón, Fullstack Developer specializing in REST APIs, static and dynamic websites.">
+        content="I build complete business systems with Django and PostgreSQL: APIs, admin panels, payments and real-time features.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gitestebanalayon.github.io/portfolio/">
+    <meta property="og:image" content="https://gitestebanalayon.github.io/portfolio/assets/img/work/orders-en.webp">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Fonts -->
+    <link rel="icon" href="./assets/img/author.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
-
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <script>
+        /* Antes de pintar: tema guardado o el del sistema, para que la página no parpadee. */
+        (function () {
+            var t = localStorage.getItem("theme");
+            if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+        })();
+    </script>
 </head>
 
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <!-- Logo -->
-                <div class="logo">
-                    <div style="width: 40px;" class="logo-icon">
-                        <img style="width: 100%; border-radius: 100%;" src="./assets/img/author.png" alt="">
-                    </div>
-                    <span class="logo-text">Esteban Alayón</span>
-                </div>
+    <a class="skip" href="#work" data-i18n="skip">Skip to my work</a>
 
-                <!-- Desktop Navigation -->
-                <nav class="nav-desktop">
-                    <a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a>
-                    <a href="#about-me" class="nav-link" data-section="about-me" data-i18n="nav.about">About Me</a>
-                    <a href="#skills" class="nav-link" data-section="skills" data-i18n="nav.skills">Skills</a>
-                    <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects">Projects</a>
-                    <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a>
-                    
-                    <!-- Selector de idioma -->
-                    <div class="language-selector">
-                        <select id="languageSelect" class="language-select">
-                            <option value="en">🇺🇸 English</option>
-                            <option value="es">🇪🇸 Español</option>
-                            <option value="fr">🇫🇷 Français</option>
-                            <option value="pt">🇵🇹 Português</option>
-                            <option value="de">🇩🇪 Deutsch</option>
-                            <option value="it">🇮🇹 Italiano</option>
-                            <option value="ja">🇯🇵 日本語</option>
-                            <option value="zh">🇨🇳 中文</option>
-                            <option value="ru">🇷🇺 Русский</option>
-                        </select>
-                    </div>
-                    
-                    <button class="theme-toggle" id="themeToggle">
-                        <i data-lucide="moon" class="theme-icon"></i>
-                    </button>
-                </nav>
-
-                <!-- Mobile Menu -->
-                <div class="mobile-controls">
-                    <div class="language-selector-mobile">
-                        <select id="languageSelectMobile" class="language-select">
-                            <option value="en">🇺🇸 EN</option>
-                            <option value="es">🇪🇸 ES</option>
-                            <option value="fr">🇫🇷 FR</option>
-                            <option value="pt">🇵🇹 PT</option>
-                            <option value="de">🇩🇪 DE</option>
-                            <option value="it">🇮🇹 IT</option>
-                            <option value="ja">🇯🇵 JP</option>
-                            <option value="zh">🇨🇳 ZH</option>
-                            <option value="ru">🇷🇺 RU</option>
-                        </select>
-                    </div>
-                    <button class="theme-toggle" id="themeToggleMobile">
-                        <i data-lucide="moon" class="theme-icon"></i>
-                    </button>
-                    <button class="menu-toggle" id="menuToggle">
-                        <i data-lucide="menu" class="menu-icon"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Navigation -->
-            <nav class="nav-mobile" id="mobileNav">
-                <a href="#home" class="nav-link-mobile active" data-section="home" data-i18n="nav.home">Home</a>
-                <a href="#about-me" class="nav-link-mobile" data-section="about-me" data-i18n="nav.about">About Me</a>
-                <a href="#skills" class="nav-link-mobile" data-section="skills" data-i18n="nav.skills">Skills</a>
-                <a href="#projects" class="nav-link-mobile" data-section="projects" data-i18n="nav.projects">Projects</a>
-                <a href="#contact" class="nav-link-mobile" data-section="contact" data-i18n="nav.contact">Contact</a>
+    <header class="top" id="top">
+        <div class="wrap top-row">
+            <a class="brand" href="#home" aria-label="Esteban Alayón">
+                <img src="./assets/img/author.webp" alt="" width="36" height="36">
+                <span>Esteban Alayón</span>
+            </a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <a href="#work" data-i18n="nav.work">Work</a>
+                <a href="#more" data-i18n="nav.more">More projects</a>
+                <a href="#skills" data-i18n="nav.skills">Skills</a>
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
             </nav>
+            <div class="tools">
+                <button class="pill" id="lang" type="button" aria-label="Cambiar a español" title="Español / English">ES</button>
+                <button class="pill pill-icon" id="theme" type="button" aria-label="Switch light and dark theme">
+                    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                </button>
+                <button class="pill pill-icon menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                </button>
+            </div>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <!-- Content -->
-                    <div class="hero-text">
-                        <div class="hero-intro">
-                            <div class="accent-line"></div>
-                            <h1 class="hero-title" data-i18n="hero.title">Esteban Alayón</h1>
-                            <div class="hero-badge">
-                                <span class="badge" data-i18n="hero.badge">FULLSTACK DEVELOPMENT</span>
-                                <div class="status-dot"></div>
-                            </div>
+        <!-- ============================================================ Hero -->
+        <section class="hero" id="home">
+            <div class="wrap hero-grid">
+                <div>
+                    <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Backend &amp; full-stack developer · Remote</span></p>
+                    <h1 data-i18n="hero.title">I build complete business systems, from the database to the screen people work on.</h1>
+                    <p class="lead" data-i18n="hero.lead">I'm Esteban, a developer from Venezuela working remotely. I design and ship the whole thing: data model, API, admin panel, payments, real-time updates and the tests that keep it standing.</p>
+                    <div class="actions">
+                        <a class="btn btn-solid" href="#work"><span data-i18n="hero.cta">See my work</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+                        <a class="btn" href="#contact" data-i18n="hero.contact">Get in touch</a>
+                    </div>
+                    <dl class="facts">
+                        <div><dt data-i18n="facts.years.k">Experience</dt><dd data-i18n="facts.years.v">3+ years building web systems</dd></div>
+                        <div><dt data-i18n="facts.remote.k">Currently</dt><dd data-i18n="facts.remote.v">Remote for a client in Virginia, USA</dd></div>
+                        <div><dt data-i18n="facts.stack.k">Core stack</dt><dd>Python · Django · PostgreSQL</dd></div>
+                    </dl>
+                </div>
+                <figure class="portrait">
+                    <img src="./assets/img/author.webp" alt="Esteban Alayón" width="480" height="480">
+                    <figcaption><span class="dot"></span><span data-i18n="hero.open">Open to remote work</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============================================================ Trabajo destacado -->
+        <section class="block" id="work">
+            <div class="wrap">
+                <p class="kicker" data-i18n="work.kicker">Featured work</p>
+                <h2 data-i18n="work.title">Two systems I built end to end</h2>
+
+                <!-- Caso 1: plataforma de pedidos de concreto (cliente; nombre reservado) -->
+                <article class="case">
+                    <div class="case-text">
+                        <p class="tagline"><span class="tag tag-client" data-i18n="c1.tag">Client project</span><span data-i18n="c1.where">Virginia, USA · Remote</span></p>
+                        <h3 data-i18n="c1.title">Ready-mix concrete ordering and dispatch platform</h3>
+                        <p data-i18n="c1.intro">A marketplace that connects customers who need concrete with the nearest plants, takes the payment, schedules the dispatch, follows each truck to the job site and works out the platform's margin on every order.</p>
+                        <p class="role"><b data-i18n="role">My role</b><span data-i18n="c1.role">Backend, API and admin panel.</span></p>
+                        <ul class="points">
+                            <li data-i18n="c1.p1">REST API with JWT that serves two mobile apps: one for customers and one for truck drivers.</li>
+                            <li data-i18n="c1.p2">Pricing engine: margin rules, plant charges, haul delivery, taxes and unloading-time fees.</li>
+                            <li data-i18n="c1.p3">Stripe payments, cancellations and refunds, with PDF invoices and credit notes validated by QR.</li>
+                            <li data-i18n="c1.p4">Dispatch queue, delivery scheduling and live order tracking over WebSockets.</li>
+                            <li data-i18n="c1.p5">Push, email and in-panel notifications driven by background jobs.</li>
+                            <li data-i18n="c1.p6">Admin panel in English and Spanish, with service zones drawn on Google Maps.</li>
+                        </ul>
+                        <dl class="numbers">
+                            <div><dt data-i18n="c1.n1">automated tests</dt><dd>474</dd></div>
+                            <div><dt data-i18n="c1.n2">mobile apps on one API</dt><dd>2</dd></div>
+                            <div><dt data-i18n="c1.n3">modules</dt><dd>7</dd></div>
+                        </dl>
+                        <ul class="chips">
+                            <li>Python</li><li>Django</li><li>Django Ninja</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li>
+                            <li>Channels</li><li>Stripe</li><li>Firebase</li><li>Google Maps</li><li>Docker</li><li>pytest</li>
+                        </ul>
+                        <p class="fineprint" data-i18n="c1.note">Client name withheld. Screenshots show test data.</p>
+                    </div>
+                    <div class="shots" data-shots>
+                        <div class="frame">
+                            <div class="frame-bar"><i></i><i></i><i></i></div>
+                            <img src="./assets/img/work/orders-en.webp" alt="Orders screen of the admin panel" width="1400" height="858" loading="lazy" data-main>
                         </div>
-
-                        <p class="hero-description" data-i18n-html="hero.description">
-                            Developer specializing in the creation of <strong>Web Systems</strong>,
-                            <strong>Static and Dynamic Web Pages</strong>.
-                        </p>
-
-                        <div class="social-section">
-                            <p class="social-label" data-i18n="hero.socialLabel">Social networks:</p>
-                            <div class="social-links">
-                                <a href="https://www.tiktok.com/@estebanalayon7" target="_blank"
-                                    rel="noopener noreferrer" class="social-link" title="TikTok">
-                                    <i data-lucide="music"></i> <!-- Usamos el ícono de música para TikTok -->
-                                </a>
-                                <a href="https://github.com/gitestebanalayon" target="_blank" rel="noopener noreferrer"
-                                    class="social-link" title="GitHub">
-                                    <i data-lucide="github"></i>
-                                </a>
-                                <a href="https://www.linkedin.com/in/esteban-alayon-318a1424a/" target="_blank"
-                                    rel="noopener noreferrer" class="social-link" title="LinkedIn">
-                                    <i data-lucide="linkedin"></i>
-                                </a>
-                                <a href="mailto:estebanalayon7@gmail.com" class="social-link" title="Email">
-                                    <i data-lucide="mail"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="hero-buttons">
-                            <button class="btn btn-primary" onclick="scrollToSection('contact')" data-i18n="hero.contactBtn">Contact</button>
-                            <button class="btn btn-outline" onclick="scrollToSection('projects')" data-i18n="hero.projectsBtn">View Projects</button>
+                        <div class="thumbs">
+                            <button type="button" class="on" data-src="./assets/img/work/orders-en.webp" data-i18n="c1.s1" data-alt="Orders screen of the admin panel">Orders</button>
+                            <button type="button" data-src="./assets/img/work/dashboard.webp" data-i18n="c1.s2" data-alt="Operations dashboard">Dashboard</button>
+                            <button type="button" data-src="./assets/img/work/plants.webp" data-i18n="c1.s3" data-alt="Plants and their service settings">Plants</button>
+                            <button type="button" data-src="./assets/img/work/orders-dark.webp" data-i18n="c1.s4" data-alt="Orders screen in dark mode">Dark mode</button>
                         </div>
                     </div>
+                </article>
 
-                    <div class="hero-image">
-                        <div class="image-container">
-                            <div class="image-bg"></div>
-                            <div class="image-card">
-                                <img src="./assets/img/author.png" alt="Esteban Alayón" class="profile-image">
-                            </div>
+                <!-- Caso 2: NegoActivo (producto propio) -->
+                <article class="case case-flip">
+                    <div class="case-text">
+                        <p class="tagline"><span class="tag tag-own" data-i18n="c2.tag">Own product</span><span data-i18n="c2.where">SaaS · Venezuela · Pre-launch</span></p>
+                        <h3 data-i18n="c2.title">NegoActivo: cloud point of sale for neighbourhood stores</h3>
+                        <p data-i18n="c2.intro">A point of sale rented by the month to small stores in Venezuela, where prices are set in dollars, customers pay in bolívares at the day's rate, and the internet drops in the middle of a sale.</p>
+                        <p class="role"><b data-i18n="role">My role</b><span data-i18n="c2.role">Everything: product, design, code and tests.</span></p>
+                        <ul class="points">
+                            <li data-i18n="c2.p1">Multi-tenant: every store sees only its own data, with owner, manager and cashier roles.</li>
+                            <li data-i18n="c2.p2">The checkout keeps selling without internet and uploads the sales when the connection returns.</li>
+                            <li data-i18n="c2.p3">Two currencies with the official daily rate, VAT and the tax on foreign-currency payments.</li>
+                            <li data-i18n="c2.p4">Sales by weight or by amount, and combos that deduct the stock of what they contain.</li>
+                            <li data-i18n="c2.p5">Cash sessions with closing differences, returns, voids and store credit per customer.</li>
+                            <li data-i18n="c2.p6">Subscription plans, automatic backups and Excel import and export.</li>
+                        </ul>
+                        <dl class="numbers">
+                            <div><dt data-i18n="c2.n1">automated tests</dt><dd>470+</dd></div>
+                            <div><dt data-i18n="c2.n2">sales in a simulated month, zero mismatches</dt><dd>2,100</dd></div>
+                            <div><dt data-i18n="c2.n3">units of measure</dt><dd>18</dd></div>
+                        </dl>
+                        <ul class="chips">
+                            <li>Python</li><li>Django</li><li>PostgreSQL</li><li>JavaScript</li><li>Service Worker</li><li>Unfold</li><li>openpyxl</li><li>pytest</li>
+                        </ul>
+                    </div>
+                    <div class="shots" data-shots>
+                        <div class="frame">
+                            <div class="frame-bar"><i></i><i></i><i></i></div>
+                            <img src="./assets/img/work/pos-cashier.webp" alt="Checkout screen with a product sold by weight" width="1400" height="778" loading="lazy" data-main>
                         </div>
+                        <div class="thumbs">
+                            <button type="button" class="on" data-src="./assets/img/work/pos-cashier.webp" data-i18n="c2.s1" data-alt="Checkout screen with a product sold by weight">Checkout</button>
+                            <button type="button" data-src="./assets/img/work/pos-dashboard.webp" data-i18n="c2.s2" data-alt="Owner's sales dashboard">Owner's dashboard</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================ Más proyectos -->
+        <section class="block block-tint" id="more">
+            <div class="wrap">
+                <p class="kicker" data-i18n="more.kicker">More projects</p>
+                <h2 data-i18n="more.title">Earlier work</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img src="./assets/img/work/teachers.webp" alt="" width="960" height="461" loading="lazy">
+                        <div class="card-body">
+                            <p class="card-kind" data-i18n="m1.kind">Work · National Experimental University of Teaching (UNEM)</p>
+                            <h3 data-i18n="m1.title">National teacher pre-registration</h3>
+                            <p data-i18n="m1.text">Public site used by teachers across Venezuela to pre-register for a national training programme, with bulk registrations.</p>
+                            <ul class="chips"><li>PHP</li><li>PostgreSQL</li><li>Bootstrap</li></ul>
+                            <a class="link" href="https://registrodocentes.netlify.app/" target="_blank" rel="noopener"><span data-i18n="visit">Visit site</span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-blank" aria-hidden="true"><span>UNEM</span></div>
+                        <div class="card-body">
+                            <p class="card-kind" data-i18n="m2.kind">Work · UNEM</p>
+                            <h3 data-i18n="m2.title">University intranet</h3>
+                            <p data-i18n="m2.text">Internal platform that centralises administrative and human-resources processes. Internal system, so there is no public demo.</p>
+                            <ul class="chips"><li>Vue.js</li><li>Django Ninja</li><li>PostgreSQL</li></ul>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="./assets/img/work/repair-shop.webp" alt="" width="960" height="461" loading="lazy">
+                        <div class="card-body">
+                            <p class="card-kind" data-i18n="m3.kind">Personal project</p>
+                            <h3 data-i18n="m3.title">Repair-shop management</h3>
+                            <p data-i18n="m3.text">Tracks customers and the devices they leave for repair, from intake to delivery.</p>
+                            <ul class="chips"><li>Vue.js</li><li>NestJS</li><li>PostgreSQL</li></ul>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="./assets/img/work/burger.webp" alt="" width="960" height="453" loading="lazy">
+                        <div class="card-body">
+                            <p class="card-kind" data-i18n="m4.kind">Personal project</p>
+                            <h3 data-i18n="m4.title">Burger restaurant landing page</h3>
+                            <p data-i18n="m4.text">Responsive landing page for a fast-food business, built without frameworks.</p>
+                            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <a class="link" href="https://gitestebanalayon.github.io/burger-palace/" target="_blank" rel="noopener"><span data-i18n="visit">Visit site</span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ Habilidades -->
+        <section class="block" id="skills">
+            <div class="wrap">
+                <p class="kicker" data-i18n="skills.kicker">Skills</p>
+                <h2 data-i18n="skills.title">What I work with</h2>
+                <div class="skills">
+                    <div>
+                        <h3 data-i18n="skills.backend">Backend</h3>
+                        <ul class="chips chips-lg"><li>Python</li><li>Django</li><li>Django Ninja</li><li>Django REST Framework</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>PHP</li></ul>
+                    </div>
+                    <div>
+                        <h3 data-i18n="skills.data">Data</h3>
+                        <ul class="chips chips-lg"><li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li data-i18n="skills.modeling">Data modelling</li></ul>
+                    </div>
+                    <div>
+                        <h3 data-i18n="skills.async">Background work and real time</h3>
+                        <ul class="chips chips-lg"><li>Celery</li><li>WebSockets (Channels)</li><li>Service Workers</li></ul>
+                    </div>
+                    <div>
+                        <h3 data-i18n="skills.integrations">Integrations</h3>
+                        <ul class="chips chips-lg"><li>Stripe</li><li>Firebase Cloud Messaging</li><li>Google Maps</li><li>JWT</li></ul>
+                    </div>
+                    <div>
+                        <h3>Frontend</h3>
+                        <ul class="chips chips-lg"><li>JavaScript</li><li>TypeScript</li><li>Vue.js</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul>
+                    </div>
+                    <div>
+                        <h3 data-i18n="skills.quality">Quality and delivery</h3>
+                        <ul class="chips chips-lg"><li>pytest</li><li>Git</li><li>GitHub</li><li>Docker</li></ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about-me" class="about">
-            <div class="container">
-                <h2 class="section-title" data-i18n="about.title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-card">
-                        <h3 class="about-subtitle" data-i18n="about.formation">Formation:</h3>
-                        <p class="about-text" data-i18n="about.formationText">
-                            I have a Bachelor's degree in Computer Science. My training combines solid fundamentals with a practical approach to web development.
-                        </p>
-                        <div class="about-icons">
-                            <i data-lucide="graduation-cap"></i>
-                            <i data-lucide="book"></i>
-                            <i data-lucide="award"></i>
-                        </div>
-                    </div>
-
-                    <div class="about-card">
-                        <h3 class="about-subtitle" data-i18n="about.experience">Experience:</h3>
-                        <p class="about-text" data-i18n="about.experienceText">
-                            More than 3 years in backend and frontend projects for sectors such as education, interactive applications and in the creation of APIs.
-                        </p>
-                        <div class="about-icons">
-                            <i data-lucide="briefcase"></i>
-                            <i data-lucide="code"></i>
-                            <i data-lucide="users"></i>
-                        </div>
-                    </div>
-
-                    <div class="about-card">
-                        <h3 class="about-subtitle" data-i18n="about.technical">Technical Skills:</h3>
-                        <p class="about-text" data-i18n="about.technicalText">
-                            Proficiency in Django, Nest.js, Vue.js, and PostgreSQL. Experience in authentication, API services, and version control.
-                        </p>
-                        <div class="about-icons">
-                            <i data-lucide="settings"></i>
-                            <i data-lucide="database"></i>
-                            <i data-lucide="git-branch"></i>
-                        </div>
-                    </div>
-
-                    <div class="about-card">
-                        <h3 class="about-subtitle" data-i18n="about.frontend">Frontend Development:</h3>
-                        <p class="about-text" data-i18n="about.frontendText">
-                            Specialized in creating responsive and accessible user interfaces.
-                            Experience with Vue.js, modern CSS frameworks like Bootstrap, and templates like tabler.io.
-                        </p>
-                        <div class="about-icons">
-                            <i data-lucide="monitor"></i>
-                            <i data-lucide="layout"></i>
-                            <i data-lucide="smartphone"></i>
-                        </div>
-                    </div>
-
-                    <div class="about-card">
-                        <h3 class="about-subtitle" data-i18n="about.backend">Backend Development:</h3>
-                        <p class="about-text" data-i18n="about.backendText">
-                            Development of robust and scalable APIs with NestJS, Django Ninja, among others.
-                            Implementation of secure authentication and authorization systems.
-                        </p>
-                        <div class="about-icons">
-                            <i data-lucide="server"></i>
-                            <i data-lucide="shield-check"></i>
-                            <i data-lucide="cloud"></i>
-                        </div>
-                    </div>
-
-                    <div class="about-card">
-                        <h3 class="about-subtitle" data-i18n="about.database">Database:</h3>
-                        <p class="about-text" data-i18n="about.databaseText">
-                            Design and optimization of relational database schemas.
-                            Experience with PostgreSQL, MySQL for different use cases and tools like
-                            dbdiagram.io.
-                        </p>
-                        <div class="about-icons">
-                            <i data-lucide="database"></i>
-                            <i data-lucide="bar-chart-2"></i>
-                            <i data-lucide="hard-drive"></i>
-                        </div>
-                    </div>
+        <!-- ============================================================ Sobre mí -->
+        <section class="block block-tint" id="about">
+            <div class="wrap about">
+                <div>
+                    <p class="kicker" data-i18n="about.kicker">About</p>
+                    <h2 data-i18n="about.title">How I work</h2>
+                </div>
+                <div class="about-text">
+                    <p data-i18n="about.p1">I hold a bachelor's degree in Computer Science and have spent more than three years building systems for education, logistics and retail.</p>
+                    <p data-i18n="about.p2">I like owning a problem completely: understanding how the business really operates, modelling the data carefully, and writing tests for the rules that cost money when they break — prices, payments, stock, cash.</p>
+                    <p data-i18n="about.p3">I work in Spanish and English, on Venezuelan time (UTC−4), which overlaps with the US East Coast working day.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="skills">
-            <div class="container">
-                <h2 class="section-title" data-i18n="skills.title">Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon1.png" alt="html"></div>
-                        <span class="skill-name">HTML</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon2.png" alt="css"></div>
-                        <span class="skill-name">CSS</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon3.png" alt="js"></div>
-                        <span class="skill-name">JavaScript</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon14.png" alt="bootstrap"></div>
-                        <span class="skill-name">Bootstrap</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon15.png" alt="typescript"></div>
-                        <span class="skill-name">TypeScript</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon4.png" alt="vue"></div>
-                        <span class="skill-name">Vue.js</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon16.png" alt="node"></div>
-                        <span class="skill-name">Node.js</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon17.png" alt="express"></div>
-                        <span class="skill-name">Express.js</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon13.png" alt="nest"></div>
-                        <span class="skill-name">Nest.js</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon7.png" alt="python"></div>
-                        <span class="skill-name">Python</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon18.png" alt="django"></div>
-                        <span class="skill-name">Django</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon19.png" alt="django rest framework"></div>
-                        <span class="skill-name">Django Rest Framework</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon20.png" alt="django ninja"></div>
-                        <span class="skill-name">Django Ninja</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon6.png" alt="php"></div>
-                        <span class="skill-name">PHP</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon9.png" alt="postgres"></div>
-                        <span class="skill-name">PostgreSQL</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon8.png" alt="mysql"></div>
-                        <span class="skill-name">MySQL</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon10.png" alt="git"></div>
-                        <span class="skill-name">Git</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon11.png" alt="git hub"></div>
-                        <span class="skill-name">GitHub</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon21.png" alt="vs code"></div>
-                        <span class="skill-name">VS Code</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon22.png" alt="dbeaver"></div>
-                        <span class="skill-name">Dbeaver</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon25.png" alt="dbdiagram"></div>
-                        <span class="skill-name">Dbdiagram.io</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon24.png" alt="draw.io"></div>
-                        <span class="skill-name">Draw.io</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon23.png" alt="trello"></div>
-                        <span class="skill-name">Trello</span>
-                    </div>
-                    <div class="skill-item">
-                        <div style="width: 50px;" class="skill-icon"><img style="width: 100%;"
-                                src="./assets/img/icon27.png" alt="thunder client"></div>
-                        <span class="skill-name">Thunder Client</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <div class="container">
-                <h2 class="section-title" data-i18n="projects.title">Projects</h2>
-                <div class="projects-grid">
-
-                    <div class="project-card">
-                        <span class="tag"></span>
-                        <div class="project-image">
-                            <img src="./assets/img/projects/electronica.png" alt="Electronic Project Administrative">
-                        </div>
-                        <div class="project-content">
-                            <span class="project-title" data-i18n="projects.electronicsTitle">Administrative Electronics</span>
-                            <h3 class="project-category" data-i18n="projects.electronicsCategory">Personal project</h3>
-                            <p class="project-description" data-i18n="projects.electronicsDesc">
-                                Comprehensive web platform for managing the entry and exit of customers and devices under repair.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag" title="VueJS"><img src="./assets/img/icon4.png" alt="vue"></span>
-                                <span class="tech-tag" title="NestJS"><img src="./assets/img/icon13.png" alt="nest"></span>
-                                <span class="tech-tag" title="PostgreSQL"><img src="./assets/img/icon9.png" alt="postgres"></span>
-                                <span class="tech-tag" title="Bootstrap"><img src="./assets/img/icon14.png" alt="bootstrap"></span>
-                                <span class="tech-tag" title="HTML"><img src="./assets/img/icon1.png" alt="html"></span>
-                                <span class="tech-tag" title="CSS"><img src="./assets/img/icon2.png" alt="css"></span>
-                                <span class="tech-tag" title="JavaScript"><img src="./assets/img/icon3.png" alt="js"></span>
-                                <span class="tech-tag" title="VSC"><img src="./assets/img/icon21.png" alt="js"></span>
-                            </div>
-                            <div class="project-button">
-                                <a href="#" target="_blank" class="btn btn-outline" data-i18n="projects.viewBtn">See project</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <span class="tag"></span>
-                        <div class="project-image">
-                            <img src="./assets/img/projects/registrodocentes.png" alt="Teacher Registration Project">
-                        </div>
-                        <div class="project-content">
-                            <span class="project-title" data-i18n="projects.teachersTitle">Registration PNFD of the UNEM</span>
-                            <h3 class="project-category" data-i18n="projects.teachersCategory">Work project</h3>
-                            <p class="project-description" data-i18n="projects.teachersDesc">
-                                Web platform for the pre-registration of teachers nationwide in Venezuela and mass registrations.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag" title="PHP"><img src="./assets/img/icon6.png" alt="php"></span>
-                                <span class="tech-tag" title="PostgreSQL"><img src="./assets/img/icon9.png" alt="postgres"></span>
-                                <span class="tech-tag" title="Bootstrap"><img src="./assets/img/icon14.png" alt="bootstrap"></span>
-                                <span class="tech-tag" title="HTML"><img src="./assets/img/icon1.png" alt="html"></span>
-                                <span class="tech-tag" title="CSS"><img src="./assets/img/icon2.png" alt="css"></span>
-                                <span class="tech-tag" title="JavaScript"><img src="./assets/img/icon3.png" alt="js"></span>
-                                <span class="tech-tag" title="VSC"><img src="./assets/img/icon21.png" alt="js"></span>
-                            </div>
-                            <div class="project-button">
-                                <a href="https://registrodocentes.netlify.app/" target="_blank" class="btn btn-outline" data-i18n="projects.viewBtn">See project</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Repite para los otros proyectos con sus respectivas keys -->
-                    <div class="project-card">
-                        <span class="tag"></span>
-                        <div class="project-image">
-                            <img src="./assets/img/projects/endesarrollo.png" alt="Intranet of the UNEM">
-                        </div>
-                        <div class="project-content">
-                            <span class="project-title" data-i18n="projects.intranetTitle">Intranet of the UNEM</span>
-                            <h3 class="project-category" data-i18n="projects.intranetCategory">Work project</h3>
-                            <p class="project-description" data-i18n="projects.intranetDesc">
-                                Comprehensive web platform that centralizes and automates administrative and HR management.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag" title="VueJS"><img src="./assets/img/icon4.png" alt="vue"></span>
-                                <span class="tech-tag" title="Django Ninja"><img src="./assets/img/icon20.png" alt="django ninja"></span>
-                                <span class="tech-tag" title="PostgreSQL"><img src="./assets/img/icon9.png" alt="postgres"></span>
-                                <span class="tech-tag" title="Bootstrap"><img src="./assets/img/icon14.png" alt="bootstrap"></span>
-                                <span class="tech-tag" title="HTML"><img src="./assets/img/icon1.png" alt="html"></span>
-                                <span class="tech-tag" title="CSS"><img src="./assets/img/icon2.png" alt="css"></span>
-                                <span class="tech-tag" title="JavaScript"><img src="./assets/img/icon3.png" alt="js"></span>
-                                <span class="tech-tag" title="VSC"><img src="./assets/img/icon21.png" alt="js"></span>
-                            </div>
-                            <div class="project-button">
-                                <a href="#" target="_blank" class="btn btn-outline" data-i18n="projects.viewBtn">See project</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <span class="tag"></span>
-                        <div class="project-image">
-                            <img src="./assets/img/projects/burger.png" alt="Burger professional page">
-                        </div>
-                        <div class="project-content">
-                            <span class="project-title" data-i18n="projects.burgerTitle">Burger professional page</span>
-                            <h3 class="project-category" data-i18n="projects.burgerCategory">Personal project</h3>
-                            <p class="project-description" data-i18n="projects.burgerDesc">
-                                Website for selling hamburgers for professional and successful fast food businesses.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag" title="HTML"><img src="./assets/img/icon1.png" alt="html"></span>
-                                <span class="tech-tag" title="CSS"><img src="./assets/img/icon2.png" alt="css"></span>
-                                <span class="tech-tag" title="JavaScript"><img src="./assets/img/icon3.png" alt="js"></span>
-                                <span class="tech-tag" title="VSC"><img src="./assets/img/icon21.png" alt="js"></span>
-                            </div>
-                            <div class="project-button">
-                                <a href="https://gitestebanalayon.github.io/burger-palace/" target="_blank" class="btn btn-outline" data-i18n="projects.viewBtn">See project</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <span class="tag"></span>
-                        <div class="project-image">
-                            <img src="./assets/img/projects/ahv.png" alt="Order management">
-                        </div>
-                        <div class="project-content">
-                            <span class="project-title" data-i18n="projects.ordersTitle">Order management</span>
-                            <h3 class="project-category" data-i18n="projects.ordersCategory">Work project</h3>
-                            <p class="project-description" data-i18n="projects.ordersDesc">
-                                Web platform for managing customer orders and sales reports, ideal for businesses large and small
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag" title="Django Ninja"><img src="./assets/img/icon20.png" alt="django ninja"></span>
-                                <span class="tech-tag" title="MySQL"><img src="./assets/img/icon8.png" alt="mysql"></span>
-                                <span class="tech-tag" title="Dbeaver"><img src="./assets/img/icon22.png" alt="dbeaver"></span>
-                                <span class="tech-tag" title="JavaScript"><img src="./assets/img/icon3.png" alt="js"></span>
-                                <span class="tech-tag" title="Draw.io"><img src="./assets/img/icon24.png" alt="draw"></span>
-                                <span class="tech-tag" title="Dbdiagram"><img src="./assets/img/icon25.png" alt="dbdiagram"></span>
-                                <span class="tech-tag" title="VSC"><img src="./assets/img/icon21.png" alt="vsc"></span>
-                            </div>
-                            <div class="project-button">
-                                <a href="https://ahvadmin.pythonanywhere.com" target="_blank" class="btn btn-outline" data-i18n="projects.viewBtn">See project</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2 class="section-title" data-i18n="contact.title">Contact</h2>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i data-lucide="mail"></i>
-                            <span>estebanalayon7@gmail.com</span>
-                        </div>
-                    </div>
-
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-group">
-                            <label for="name" data-i18n="contact.nameLabel">Name:</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email" data-i18n="contact.emailLabel">Email:</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message" data-i18n="contact.messageLabel">Message:</label>
-                            <textarea id="message" name="message" rows="2" required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary" data-i18n="contact.sendBtn">Send message</button>
-                    </form>
-                </div>
-
-                <div class="footer">
-                    <p data-i18n="contact.footer">Copyright © <span id="year"></span> Esteban Alayón - Portfolio. All rights reserved.</p>
+        <!-- ============================================================ Contacto -->
+        <section class="block contact" id="contact">
+            <div class="wrap">
+                <p class="kicker" data-i18n="contact.kicker">Contact</p>
+                <h2 data-i18n="contact.title">Have a system to build or a team to join?</h2>
+                <p class="lead" data-i18n="contact.lead">Email is the fastest way to reach me.</p>
+                <div class="actions">
+                    <a class="btn btn-solid" href="mailto:estebanalayon7@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                        estebanalayon7@gmail.com</a>
+                    <a class="btn" href="https://wa.me/584127116352" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="btn" href="https://www.linkedin.com/in/esteban-alayon-318a1424a/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="btn" href="https://github.com/gitestebanalayon" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <script src="https://unpkg.com/lucide@0.310.0/dist/umd/lucide.js"></script>
-    <script type="module" src="./assets/js/script.js"></script>
+    <footer class="foot">
+        <div class="wrap foot-row">
+            <span>© <span id="year"></span> Esteban Alayón</span>
+            <a href="https://www.tiktok.com/@estebanalayon7" target="_blank" rel="noopener">TikTok</a>
+            <a href="#home" data-i18n="foot.top">Back to top</a>
+        </div>
+    </footer>
+
+    <script src="./assets/js/script.js"></script>
 </body>
 
 </html>
