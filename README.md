@@ -2,7 +2,7 @@
 
 Personal portfolio of Esteban Alayón, backend and full-stack developer.
 
-**Live site:** https://gitestebanalayon.github.io/portfolio
+**Live site:** https://estebanalayon.com
 
 ## What's inside
 
