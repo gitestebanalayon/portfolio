@@ -30,5 +30,5 @@ python -m http.server 8000
 ## Contact
 
 - Email: estebanalayon7@gmail.com
-- LinkedIn: [Esteban Alayón](https://www.linkedin.com/in/esteban-alayon-318a1424a/)
+- LinkedIn: [Esteban Alayón](https://www.linkedin.com/in/estebanalayon/)
 - GitHub: [gitestebanalayon](https://github.com/gitestebanalayon)
